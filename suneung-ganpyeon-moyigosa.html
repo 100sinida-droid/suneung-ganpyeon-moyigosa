@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>수능 간편 모의고사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f6fb; --paper:#ffffff; --ink:#16213a; --muted:#5d6a84; --line:#dbe2ef;
+  --navy:#16295c; --navy2:#0f1d42; --red:#e23a3a; --red-soft:#fdecec;
+  --amber:#f5b301; --amber-soft:#fff6d9; --green:#0e9f6e; --green-soft:#e6f7ef;
+  --blue-soft:#eaf0ff; --shadow:0 18px 45px rgba(22,41,92,.12);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0d1322;--paper:#16203a;--ink:#eef2ff;--muted:#a7b3cc;--line:#2a3a5f;
+  --navy:#7ea2ff;--navy2:#0a1226;--red:#ff7a7a;--red-soft:#3a1d24;--amber-soft:#38300f;
+  --green-soft:#12352a;--blue-soft:#1c2c52;--shadow:0 18px 45px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Noto Sans KR",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.navlinks a:hover{color:var(--ink);background:var(--blue-soft)}
+.badge-free{background:var(--green-soft);color:var(--green);font-weight:800;font-size:13px;
+  padding:7px 12px;border-radius:999px;white-space:nowrap}
+/* hero */
+.hero{padding:52px 0 34px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,color-mix(in srgb,var(--line) 55%,transparent) 31px 32px);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 92%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--red);
+  background:var(--red-soft);padding:7px 13px;border-radius:999px}
+h1{font-size:clamp(31px,4.6vw,52px);line-height:1.18;letter-spacing:-.03em;margin:18px 0 14px;word-break:keep-all}
+h2,h3{word-break:keep-all}
+h1 .hl{background:linear-gradient(transparent 58%,var(--amber) 58% 92%,transparent 92%);padding:0 2px}
+.lede{font-size:18px;color:var(--muted);max-width:34em;margin:0 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:14px 24px;font-weight:800;font-size:16px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(22,41,92,.28)}
+@media (prefers-color-scheme:dark){.btn-primary{background:#3b63d8}}
+.btn-ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero-stats b{font-size:24px;display:block;letter-spacing:-.02em}
+.hero-stats span{font-size:13px;color:var(--muted);font-weight:600}
+/* exam paper mock */
+.paper-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);
+  padding:26px 26px 20px;transform:rotate(1.2deg);position:relative}
+.paper-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red);border-radius:8px 0 0 8px}
+.paper-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.paper-head b{font-size:17px;letter-spacing:-.01em}
+.paper-head span{font-size:12px;color:var(--muted);font-weight:700}
+.qline{height:11px;border-radius:6px;background:var(--line);margin:10px 0}
+.qline.short{width:62%}.qline.mid{width:82%}
+.omr{display:flex;gap:10px;margin:16px 0 6px;flex-wrap:wrap}
+.omr i{width:38px;height:38px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;
+  font-style:normal;font-weight:800;color:var(--muted);font-size:15px}
+.omr i.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.omr i.on{background:#3b63d8;border-color:#3b63d8}}
+.grade-stamp{position:absolute;right:18px;bottom:64px;width:96px;height:96px;border:3.5px solid var(--red);
+  border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(-11deg);
+  font-weight:900;line-height:1.15;background:color-mix(in srgb,var(--paper) 82%,transparent)}
+.grade-stamp small{font-size:11px;letter-spacing:.14em}
+.grade-stamp b{font-size:34px}
+.paper-foot{margin-top:18px;font-size:13px;color:var(--muted);font-weight:600}
+/* sections */
+section{padding:38px 0;scroll-margin-top:70px}
+#rHeadline{word-break:keep-all}
+.sec-title{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0 0 8px}
+.sec-sub{color:var(--muted);margin:0 0 24px;max-width:44em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* setup */
+.setup{padding:28px}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.field-label{font-weight:800;font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.field-label .no{background:var(--navy);color:#fff;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+@media (prefers-color-scheme:dark){.field-label .no{background:#3b63d8}}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;
+  padding:14px;text-align:left;font-weight:800;font-size:16px}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:12.5px;margin-top:2px}
+.chip[aria-pressed="true"]{border-color:var(--navy);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--navy)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:14px;text-align:left}
+.seg b{font-size:17px;display:block}
+.seg span{font-size:13px;color:var(--muted);font-weight:600}
+.seg button[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1px var(--red)}
+select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);
+  color:var(--ink);font:inherit;font-weight:700;padding:0 14px}
+.setup-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap;
+  border-top:1px dashed var(--line);padding-top:22px}
+.setup-foot p{margin:0;color:var(--muted);font-size:14px;font-weight:600}
+/* target form */
+.form-grid{display:grid;gap:14px}
+.text-input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);
+  color:var(--ink);font:inherit;font-weight:700;padding:0 14px}
+.text-input::placeholder{color:var(--muted);font-weight:600}
+.text-input.invalid{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.input-label{font-size:13.5px;font-weight:800;color:var(--muted);display:block;margin:0 0 7px}
+.form-warn{display:none;margin-top:14px;background:var(--red-soft);color:var(--red);border-radius:12px;
+  padding:12px 16px;font-weight:800;font-size:14.5px}
+.plan-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan-seg button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:13px;text-align:left}
+.plan-seg b{font-size:16px;display:block}
+.plan-seg span{font-size:12.5px;color:var(--muted);font-weight:600;display:block;margin-top:2px;line-height:1.45}
+.plan-seg button[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1px var(--red)}
+/* paid result */
+#paidResult{display:none}
+.verdict{padding:28px;margin-top:18px}
+.verdict-badge{display:inline-block;font-weight:900;font-size:14px;padding:7px 16px;border-radius:999px;margin-bottom:12px}
+.verdict-badge.ok{background:var(--green-soft);color:var(--green)}
+.verdict-badge.challenge{background:var(--amber-soft);color:#8a6400}
+@media (prefers-color-scheme:dark){.verdict-badge.challenge{color:var(--amber)}}
+.verdict-badge.hard{background:var(--red-soft);color:var(--red)}
+.verdict h3{margin:0 0 8px;font-size:22px}
+.verdict p{margin:0;color:var(--muted);font-size:15px}
+.gauge{margin:24px 0 6px}
+.gauge-track{position:relative;height:16px;background:var(--line);border-radius:99px}
+.gauge-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--green))}
+.gauge-cut{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:var(--red)}
+.gauge-labels{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:800;margin-top:10px}
+.gauge-labels .cut{color:var(--red)}
+.tier-scale{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.tier-cell{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--muted)}
+.tier-cell b{display:block;font-size:16px;margin-bottom:3px}
+.tier-cell span{font-size:12.5px;font-weight:700;line-height:1.45;display:block;word-break:keep-all}
+.tier-cell.active{color:var(--ink)}
+.tier-cell.active.safe{border-color:var(--navy);background:var(--blue-soft)}
+.tier-cell.active.fit{border-color:var(--green);background:var(--green-soft)}
+.tier-cell.active.up{border-color:var(--amber);background:var(--amber-soft)}
+.need-points{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:15px 18px;font-weight:800;font-size:15.5px}
+.need-points span{color:var(--red)}
+.combo-table{width:100%;border-collapse:collapse;font-size:15px}
+.combo-table th,.combo-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.combo-table th{font-size:13px;color:var(--muted)}
+.combo-table tr:last-child td{border-bottom:0}
+.tier-tag{font-weight:900;font-size:13px;white-space:nowrap}
+.tier-tag.up{color:var(--red)} .tier-tag.fit{color:var(--green)} .tier-tag.safe{color:var(--navy)}
+@media (max-width:860px){
+  .plan-seg{grid-template-columns:1fr}
+  .combo-table th:nth-child(3),.combo-table td:nth-child(3){display:none}
+}
+/* subject structure */
+.subject-fixed{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border:1.5px dashed var(--line);border-radius:14px;padding:13px 16px;margin-top:10px;background:var(--bg)}
+.subject-fixed b{font-size:16px}
+.subject-fixed span{font-size:13px;color:var(--muted);font-weight:700}
+.must-badge{background:var(--red);color:#fff;font-weight:900;font-size:12.5px;padding:5px 12px;border-radius:999px}
+#inquiryPicker{display:none;margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+#inquiryPicker .field-label{margin-bottom:6px}
+.inq-hint{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
+.inq-chips{display:flex;flex-wrap:wrap;gap:9px}
+.inq-chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;
+  padding:10px 16px;font-weight:800;font-size:14.5px;min-height:44px}
+.inq-chip[aria-pressed="true"]{border-color:var(--navy);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--navy)}
+/* paid set + level comparison */
+.set-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:4px}
+.set-cell{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--blue-soft)}
+.set-cell b{font-size:16px;display:block}
+.set-cell span{font-size:12.5px;color:var(--muted);font-weight:700}
+.set-note{color:var(--muted);font-size:13.5px;font-weight:600;margin:12px 0 0}
+.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.level-card{border:1.5px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.level-card.target{border-color:var(--red)}
+.level-card.mine{border-color:var(--navy)}
+.level-card .lc-label{font-size:13px;font-weight:900;color:var(--muted)}
+.level-card .lc-name{font-size:17px;font-weight:900;margin:4px 0 10px;word-break:keep-all}
+.level-card .lc-big{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.level-card .lc-big small{font-size:15px;color:var(--muted);font-weight:800}
+.level-card p{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.level-bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+.level-bar i{display:block;height:100%;border-radius:99px}
+.level-bar i.t{background:var(--red)} .level-bar i.m{background:var(--navy)}
+@media (prefers-color-scheme:dark){.level-bar i.m{background:#3b63d8}}
+.subj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.subj-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--paper)}
+.subj-card h4{margin:0 0 4px;font-size:17px}
+.subj-card .sc-grade{font-size:30px;font-weight:900;color:var(--red);letter-spacing:-.02em}
+.subj-card dl{margin:12px 0 0;display:grid;gap:7px;font-size:14px}
+.subj-card dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:7px}
+.subj-card dt{color:var(--muted);font-weight:700}
+.subj-card dd{margin:0;font-weight:800;text-align:right}
+.basis{margin-top:18px;border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:16px;padding:20px 22px}
+.basis h3{margin:0 0 10px;font-size:17px}
+.basis ul{margin:0;padding-left:19px;display:grid;gap:7px;font-size:14px;line-height:1.6}
+details.wrong-details{margin-top:6px}
+details.wrong-details summary{cursor:pointer;font-weight:800;padding:10px 0}
+@media (max-width:860px){
+  .level-grid,.subj-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr 46px}
+  .bar-row .bar{grid-column:1/-1;order:3}
+}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{padding:24px}
+.step .num{font-size:40px;font-weight:900;color:var(--red);letter-spacing:-.03em;line-height:1}
+.step h3{margin:12px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+/* exam */
+#examView{display:none}
+.exam-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.exam-meta{font-weight:800}
+.exam-meta span{color:var(--muted);font-weight:600}
+.timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:20px;background:var(--navy2);color:#fff;
+  padding:8px 18px;border-radius:12px}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--red));width:0;transition:width .3s}
+.exam-grid{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:start}
+.qcard{padding:30px}
+.q-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--blue-soft);color:var(--navy)}
+.tag.diff{background:var(--amber-soft);color:#8a6400}
+@media (prefers-color-scheme:dark){.tag.diff{color:var(--amber)}}
+.passage{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;
+  font-size:16.5px;line-height:1.75;white-space:pre-line}
+.qtext{font-size:20px;font-weight:800;letter-spacing:-.015em;margin:0 0 20px;line-height:1.5;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+  background:var(--paper);color:var(--ink);border-radius:14px;padding:15px 17px;font-size:16px;line-height:1.5}
+.opt .circ{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);
+  display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted)}
+.opt[aria-pressed="true"]{border-color:var(--navy);background:var(--blue-soft)}
+.opt[aria-pressed="true"] .circ{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.opt[aria-pressed="true"] .circ{background:#3b63d8;border-color:#3b63d8}}
+.exam-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.palette{padding:20px}
+.palette h3{margin:0 0 14px;font-size:15px}
+.pal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pal-grid button{border:1.5px solid var(--line);background:var(--paper);color:var(--muted);border-radius:10px;
+  font-weight:800;min-height:42px;padding:0}
+.pal-grid button.done{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.pal-grid button.done{background:#3b63d8;border-color:#3b63d8}}
+.pal-grid button.cur{outline:2.5px solid var(--red);outline-offset:1px}
+.palette p{font-size:13px;color:var(--muted);margin:14px 0 0}
+.warn{display:none;margin-top:16px;background:var(--amber-soft);border:1px solid var(--amber);
+  border-radius:14px;padding:15px 18px;font-weight:700;font-size:14.5px}
+/* result */
+#resultView{display:none}
+.result-hero{display:grid;grid-template-columns:auto 1fr;gap:30px;padding:34px;align-items:center}
+.big-grade{width:170px;height:170px;border:5px solid var(--red);border-radius:50%;display:grid;place-items:center;
+  text-align:center;color:var(--red);transform:rotate(-4deg)}
+.big-grade small{font-weight:900;letter-spacing:.18em;font-size:12px}
+.big-grade b{font-size:76px;line-height:1;font-weight:900}
+.big-grade span{font-weight:800;font-size:14px}
+.result-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.rnum{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rnum b{font-size:24px;display:block;letter-spacing:-.02em;word-break:keep-all}
+.rnum span{font-size:13px;color:var(--muted);font-weight:700}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.panel{padding:26px}
+.panel h3{margin:0 0 6px;font-size:19px}
+.panel .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 46px;gap:12px;align-items:center;margin:13px 0;font-size:14.5px;font-weight:700}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.bar i.low{background:var(--red)} .bar i.mid{background:var(--amber)}
+.uni-tier{border:1px solid var(--line);border-radius:16px;padding:17px 19px;margin-bottom:12px}
+.uni-tier .t{font-weight:900;font-size:13px;letter-spacing:.06em}
+.uni-tier.up .t{color:var(--red)} .uni-tier.fit .t{color:var(--green)} .uni-tier.safe .t{color:var(--navy)}
+.uni-tier b{font-size:17px;display:block;margin:4px 0 2px}
+.uni-tier p{margin:0;color:var(--muted);font-size:14px}
+.locked{position:relative;border:1.5px dashed var(--line);border-radius:16px;padding:20px;margin-top:14px;background:var(--bg)}
+.locked b{display:block;margin-bottom:4px}
+.locked p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.review-item{border-top:1px solid var(--line);padding:18px 0}
+.review-item:first-of-type{border-top:0}
+.review-item .rq{font-weight:800;margin:6px 0 8px;white-space:pre-line}
+.mark{font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px}
+.mark.ok{background:var(--green-soft);color:var(--green)}
+.mark.no{background:var(--red-soft);color:var(--red)}
+.review-item p{margin:5px 0;font-size:14.5px;color:var(--muted)}
+.review-item p b{color:var(--ink)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{padding:28px;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--red);position:relative}
+.plan .hot-tag{position:absolute;top:-14px;left:24px;background:var(--red);color:#fff;font-weight:900;
+  font-size:12.5px;padding:5px 13px;border-radius:999px}
+.plan h3{margin:0;font-size:19px}
+.plan .desc{color:var(--muted);font-size:14px;margin:6px 0 18px}
+.price{font-size:36px;font-weight:900;letter-spacing:-.03em}
+.price small{font-size:15px;color:var(--muted);font-weight:700}
+.plan ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:11px;font-size:14.5px;font-weight:600}
+.plan li{display:flex;gap:9px}
+.plan li::before{content:"✓";color:var(--green);font-weight:900}
+.plan li.off{color:var(--muted)} .plan li.off::before{content:"—";color:var(--muted)}
+.plan .btn{margin-top:auto;width:100%}
+.plan .btn + .btn{margin-top:10px}
+.pay-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;border-top:1px dashed var(--line);padding-top:18px}
+.pay-links span{font-weight:800;font-size:14.5px}
+.pay-links .btn{padding:11px 18px;font-size:14.5px}
+.pay-links small{color:var(--muted);font-weight:600;font-size:13px}
+/* principles + legal */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principle{padding:24px}
+.principle h3{margin:0 0 8px;font-size:17px}
+.principle p{margin:0;color:var(--muted);font-size:14.5px}
+.legal{background:var(--navy2);color:#c9d6f5;border-radius:var(--radius);padding:30px}
+.legal h2{color:#fff;margin:0 0 14px;font-size:21px}
+.legal ul{margin:0;padding-left:19px;display:grid;gap:9px;font-size:14px;line-height:1.65}
+.legal b{color:#fff}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13.5px;text-align:center}
+/* modal */
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(10,18,38,.55);
+  align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:var(--paper);border-radius:22px;max-width:420px;width:100%;padding:30px;box-shadow:var(--shadow)}
+.modal-box h3{margin:0 0 10px;font-size:21px}
+.modal-box p{color:var(--muted);margin:0 0 22px;font-size:15px}
+@media (max-width:860px){
+  .hero-grid,.setup-grid,.result-grid{grid-template-columns:1fr}
+  .exam-grid{grid-template-columns:1fr}
+  .palette{order:-1}
+  .steps,.plans,.principles{grid-template-columns:1fr}
+  .result-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 22px}
+  .result-nums{grid-template-columns:1fr 1fr}
+  .paper-card{transform:none}
+  .qcard{padding:22px 18px}
+  .hero{padding-top:36px}
+  #subjectChips{grid-template-columns:repeat(2,1fr)!important}
+}
+@media (max-width:560px){
+  .badge-free{display:none}
+  .navlinks a{padding:10px 8px;font-size:13.5px}
+  .hero-stats{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="navlinks">
+    <a href="#diagnosis">무료 샘플</a><a href="#how">이용 방법</a>
+    <a href="#pricing">요금제</a><a href="#legal">법적 고지</a>
+  </div>
+  <span class="badge-free">샘플 문제 무료</span>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">자체 제작 유사문항 · 기출 복제 아님</span>
+    <h1>수능 유형, 먼저<br><span class="hl">샘플 문제만</span><br>풀어보세요</h1>
+    <p class="lede">무료 샘플은 한 과목 5문항만 풀어봅니다. 유료 리포트(4,900원·9,900원)는 국어·수학·영어·탐구를 따로 고르지 않고 4과목 세트 40문항을 모두 풀며, 과목별 추정 점수와 희망 대학·학과 수준(예시 커트라인 기준)을 내 수준과 비교해 보여드립니다.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#diagnosis">무료 샘플 풀어보기 →</a>
+      <a class="btn btn-ghost" href="#pricing">유료 리포트 보기</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>유료 4과목 세트</b><span>국어·수학·영어·탐구(2과목 선택) 각 10문항, 총 40문항</span></div>
+      <div><b>과목별 추정</b><span>예상 원점수 · 표준점수 · 백분위 · 등급 (추정값)</span></div>
+      <div><b>수준 비교</b><span>희망 대학·학과 예시 커트라인 vs 내 추정 수준</span></div>
+    </div>
+  </div>
+  <div class="paper-card" aria-hidden="true">
+    <div class="paper-head"><b>간편 모의고사</b><span>자체 제작 유사문항</span></div>
+    <div class="qline mid"></div><div class="qline"></div><div class="qline short"></div>
+    <div class="omr"><i>1</i><i>2</i><i class="on">3</i><i>4</i><i>5</i></div>
+    <div class="qline"></div><div class="qline mid"></div>
+    <div class="grade-stamp"><div><small>무료 샘플</small><br><b style="font-size:22px">풀어보기</b></div></div>
+    <p class="paper-foot">답·해설·채점은 유료 리포트에서 확인</p>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<!-- setup -->
+<section id="diagnosis">
+  <h2 class="sec-title">시험 시작하기</h2>
+  <p class="sec-sub">무료 샘플은 한 과목을 골라 5문항만 풀어봅니다. 유료 리포트(4,900원·9,900원 모두)는 과목을 따로 선택할 수 없고 국어·수학·영어·탐구 4과목 세트(총 40문항)를 모두 풀어야 합니다. 시험 전에 이름, 희망 목표 학교, 희망 학과를 입력하면 결과에서 희망 대학·학과 수준과 내 추정 수준을 비교해 보여드립니다.</p>
+  <div class="card setup">
+    <div class="setup-grid">
+      <div>
+        <p class="field-label"><span class="no">1</span>이름 · 희망 목표 입력</p>
+        <div class="form-grid">
+          <div>
+            <label class="input-label" for="nameInput">이름</label>
+            <input class="text-input" id="nameInput" type="text" placeholder="예: 김수능" autocomplete="name" maxlength="20">
+          </div>
+          <div>
+            <label class="input-label" for="schoolInput">희망 목표 학교</label>
+            <input class="text-input" id="schoolInput" type="text" list="schoolList" placeholder="예: 고려대학교 (입력하거나 선택)" maxlength="30">
+            <datalist id="schoolList"></datalist>
+          </div>
+          <div>
+            <label class="input-label" for="deptInput">희망 학과</label>
+            <input class="text-input" id="deptInput" type="text" list="deptList" placeholder="예: 컴퓨터공학과 (입력하거나 선택)" maxlength="30">
+            <datalist id="deptList"></datalist>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">유료 리포트에서는 세 항목이 모두 필요합니다. 대학·학과 커트라인은 실제 발표 자료가 아닌 예시 데이터입니다. 목록에 없는 학교·학과는 예시 평균값으로 비교하므로, 그 경우 비교 결과의 신뢰도는 더 낮습니다.</p>
+      </div>
+      <div>
+        <p class="field-label"><span class="no">2</span>요금제 선택</p>
+        <div class="plan-seg" id="planSeg">
+          <button type="button" data-plan="free" aria-pressed="true"><b>무료 샘플</b><span>한 과목 선택 · 5문항 풀어보기만 · 답·채점 없음</span></button>
+          <button type="button" data-plan="basic" aria-pressed="false"><b>상세 리포트 4,900원</b><span>4과목 세트 40문항 · 과목별 추정 점수·등급 · 약점/오답 분석 · 희망 대학·학과 수준 비교</span></button>
+          <button type="button" data-plan="premium" aria-pressed="false"><b>프리미엄 9,900원</b><span>상세 리포트 전체 + 안정·적정·상향 구간 상세 · 대학 추천 · 지원 조합표 (예시 데이터 기준)</span></button>
+        </div>
+        <p class="field-label" id="subjectFieldLabel" style="margin-top:24px"><span class="no">3</span>무료 샘플 과목 선택</p>
+        <div id="subjectPicker">
+          <div class="chips" id="subjectChips"></div>
+          <p class="set-note">과목 선택은 무료 샘플에서만 가능합니다. 유료 시험은 4과목 세트로만 응시할 수 있습니다.</p>
+        </div>
+        <div id="paidSetBox" style="display:none">
+          <div class="set-grid">
+            <div class="set-cell"><b>국어 10문항</b><span>독서 · 문학 · 문법 등</span></div>
+            <div class="set-cell"><b>수학 10문항</b><span>수학Ⅰ · 수학Ⅱ 중심</span></div>
+            <div class="set-cell"><b>영어 10문항</b><span>독해 · 어휘 · 문법 · 절대평가 등급</span></div>
+            <div class="set-cell"><b>탐구 10문항</b><span>아래에서 2과목 선택 · 각 5문항</span></div>
+          </div>
+          <p class="set-note">유료 시험은 국어·수학·영어·탐구를 따로 볼 수 없습니다. 네 과목을 모두 풀어야 과목별 추정 점수와 종합 수준 비교가 나옵니다. 총 40문항이며, 실제 수능보다 문항 수가 적은 간편 진단입니다.</p>
+        </div>
+        <div class="subject-fixed">
+          <div><b>한국사</b> <span>· 실제 수능 필수 응시 · 등급만 산출 · 이번 세트에는 포함되지 않음</span></div>
+          <span class="must-badge">필수</span>
+        </div>
+        <div id="inquiryPicker">
+          <p class="field-label">탐구 2과목 선택</p>
+          <p class="inq-hint" id="inqHint"></p>
+          <div class="inq-chips" id="inqChips"></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-warn" id="formWarn" role="alert"></div>
+    <div class="setup-foot">
+      <p id="setupSummary"></p>
+      <button class="btn btn-primary" id="startBtn" type="button">샘플 문제 풀어보기 →</button>
+    </div>
+    <div class="pay-links"><span>유료 리포트 결제</span><a class="btn btn-primary" href="https://www.payapp.kr/L/z4qep7" target="_blank" rel="noopener noreferrer">상세 리포트 4,900원 · 페이앱 결제</a><a class="btn btn-ghost" href="https://www.payapp.kr/L/z4qeq7" target="_blank" rel="noopener noreferrer">프리미엄 9,900원 · 페이앱 결제</a><small>결제 버튼을 누르면 페이앱 결제 페이지로 이동합니다. 결제 완료 후 해당 요금제를 선택하고 시험을 시작하세요.</small></div>
+  </div>
+</section>
+
+<!-- exam -->
+<section id="examView" aria-live="polite">
+  <div class="exam-top">
+    <div class="exam-meta" id="examMeta"></div>
+    <div class="timer" id="timer">00:00</div>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+  <div class="exam-grid">
+    <div class="card qcard">
+      <div class="q-tags" id="qTags"></div>
+      <div class="passage" id="passage" hidden></div>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="warn" id="warnBox"></div>
+      <div class="exam-nav">
+        <button class="btn btn-ghost" id="prevBtn" type="button">← 이전</button>
+        <button class="btn btn-primary" id="nextBtn" type="button">다음 →</button>
+      </div>
+    </div>
+    <aside class="card palette">
+      <h3>답안 현황</h3>
+      <div class="pal-grid" id="palGrid"></div>
+      <p id="palInfo"></p>
+      <button class="btn btn-primary" id="submitBtn" type="button" style="width:100%;margin-top:16px">풀이 마치기</button>
+      <button class="btn btn-ghost" id="quitBtn" type="button" style="width:100%;margin-top:10px">그만두기</button>
+    </aside>
+  </div>
+</section>
+
+<!-- result -->
+<section id="resultView">
+  <h2 class="sec-title" id="resultTitle">샘플 풀이 완료</h2>
+  <p class="sec-sub" id="resultSub"></p>
+  <div id="paidResult"></div>
+  <div class="card result-hero" id="freeHero">
+    <div class="big-grade"><div><small>무료 샘플</small><br><b style="font-size:38px">완료</b><br><span>답안 제출됨</span></div></div>
+    <div style="width:100%">
+      <p style="margin:0;font-size:18px;font-weight:800" id="rHeadline"></p>
+      <p style="margin:8px 0 0;color:var(--muted)">무료 샘플에서는 정답·해설·채점 결과를 제공하지 않습니다. 채점 결과와 과목별 추정 등급, 희망 대학·학과 수준과의 비교는 유료 리포트(4과목 세트)에서 확인하세요.</p>
+      <div class="result-nums">
+        <div class="rnum"><b id="rSubject">-</b><span>샘플 과목</span></div>
+        <div class="rnum"><b id="rAnswered">-</b><span>답안 선택 문항</span></div>
+        <div class="rnum"><b id="rTime">-</b><span>풀이 시간</span></div>
+        <div class="rnum"><b>유료</b><span>답 · 해설 · 채점 확인</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card panel" id="freePanel" style="margin-top:18px">
+    <h3>🔒 유료 리포트에서 확인하는 것</h3>
+    <p class="sub">4,900원과 9,900원 모두 국어·수학·영어·탐구 4과목 세트 40문항을 모두 풀고, 과목별 추정 점수와 희망 대학·학과 수준(예시 커트라인 기준)을 내 수준과 비교합니다.</p>
+    <div class="result-grid" style="margin-top:0">
+      <div class="uni-tier up"><span class="t">상세 리포트 4,900원</span><b>4과목 세트 과목별 추정 점수</b><p>국어·수학·영어·탐구 각 10문항을 채점해 과목별 예상 원점수·표준점수·추정 백분위·예상 등급을 계산 근거와 함께 보여드립니다.</p></div>
+      <div class="uni-tier fit"><span class="t">상세 리포트 4,900원</span><b>내 종합 수준</b><p>네 과목 추정 백분위의 평균으로 종합 수준(상위 약 몇 %인지, 등급 구간)을 표시합니다. 실제 대학별 반영 비율은 적용되지 않은 참고 지표입니다.</p></div>
+      <div class="uni-tier safe"><span class="t">상세 리포트 4,900원</span><b>약점 · 오답 원인 분석</b><p>문항별 정답·해설과 함께, 단원별 약점과 틀린 이유(개념·계산·시간 등)를 분석합니다.</p></div>
+      <div class="uni-tier"><span class="t">4,900원 · 9,900원 공통</span><b>희망 대학·학과 수준 vs 내 수준 비교</b><p>희망 대학·학과의 예시 커트라인이 어느 수준인지(백분위·상위 비율·등급 구간)와 지금 내 추정 수준이 어느 정도인지 나란히 비교하고, 차이와 부족한 정도를 표시합니다. 커트라인은 실제 자료가 아닌 예시 데이터입니다.</p></div>
+      <div class="uni-tier"><span class="t">프리미엄 9,900원</span><b>구간 상세 + 대학 추천 · 지원 조합표</b><p>예시 커트라인 기준 안정·적정·상향 구간 중 어디에 속하는지, 가장 낮은 과목이 무엇인지, 예시 데이터 기준 상향·적정·안정 조합이 어떻게 되는지를 추가로 제공합니다.</p></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+      <a class="btn btn-primary" href="https://www.payapp.kr/L/z4qep7" target="_blank" rel="noopener noreferrer">4,900원 페이앱으로 결제하고 확인하기</a>
+      <a class="btn btn-ghost" href="https://www.payapp.kr/L/z4qeq7" target="_blank" rel="noopener noreferrer">9,900원 프리미엄 페이앱으로 결제하기</a>
+      <button class="btn btn-ghost" id="retryBtn" type="button">다른 과목 샘플 풀어보기</button>
+      <a class="btn btn-ghost" href="#pricing">요금제 확인</a>
+    </div>
+  </div>
+</section>
+
+<!-- how -->
+<section id="how">
+  <h2 class="sec-title">이렇게 동작합니다</h2>
+  <p class="sec-sub">무료로는 한 과목 샘플만 풀어보고, 유료는 4과목 세트를 모두 푼 뒤 채점·추정 점수·수준 비교를 확인합니다.</p>
+  <div class="steps">
+    <div class="card step"><div class="num">01</div><h3>무료 샘플 풀기</h3><p>국어·수학·영어·탐구 중 한 과목을 골라 대표 유형 샘플 5문항을 무료로 풀어봅니다. 답과 채점은 제공되지 않습니다.</p></div>
+    <div class="card step"><div class="num">02</div><h3>상세 리포트 4,900원</h3><p>시험 전 이름·희망 학교·희망 학과를 입력하고 국어·수학·영어·탐구 4과목 세트 40문항을 모두 풀면, 과목별 추정 점수·등급, 약점·오답 분석과 함께 희망 대학·학과 수준과 내 수준을 비교해 보여드립니다.</p></div>
+    <div class="card step"><div class="num">03</div><h3>프리미엄 9,900원</h3><p>상세 리포트의 모든 내용에 더해, 예시 커트라인 기준 안정·적정·상향 구간 상세, 가장 낮은 과목 분석, 대학 추천과 지원 조합표를 제공합니다. 모든 커트라인은 예시 데이터입니다.</p></div>
+  </div>
+</section>
+
+<!-- pricing -->
+<section id="pricing">
+  <h2 class="sec-title">요금제</h2>
+  <p class="sec-sub">무료로는 한 과목 샘플 풀어보기만 제공합니다. 유료 리포트는 국어·수학·영어·탐구 4과목 세트(각 10문항, 총 40문항)로만 응시할 수 있으며, 과목을 따로 골라 볼 수 없습니다. 한국사는 실제 수능 필수 등급 과목이지만 이번 세트에는 포함되지 않습니다. 대학·학과 커트라인은 실제 발표 자료가 아닌 예시 데이터이며, 점수는 적은 문항 수로 계산한 추정값입니다.</p>
+  <div class="plans">
+    <div class="card plan">
+      <h3>무료 샘플 풀어보기</h3><p class="desc">문제 유형만 먼저 체험</p>
+      <div class="price">0원</div>
+      <ul>
+        <li>한 과목 선택, 샘플 5문항 풀어보기</li>
+        <li class="off">정답 · 해설</li>
+        <li class="off">채점 결과 · 맞힌 문항 수</li>
+        <li class="off">예상 등급 · 환산 점수</li>
+        <li class="off">영역별 약점 분석</li>
+        <li class="off">대학·학과 추천</li>
+      </ul>
+      <a class="btn btn-ghost" href="#diagnosis">샘플 풀어보기</a>
+    </div>
+    <div class="card plan hot">
+      <span class="hot-tag">4과목 세트</span>
+      <h3>상세 리포트</h3><p class="desc">4과목 세트 40문항으로 과목별 추정 점수와 수준 비교</p>
+      <div class="price">4,900원<small> / 1회</small></div>
+      <ul>
+        <li>시험 전 이름 · 희망 학교 · 희망 학과 입력</li>
+        <li>국어·수학·영어·탐구 4과목 세트 40문항 (과목별 선택 응시 불가)</li>
+        <li>과목별 예상 원점수 · 표준점수 · 추정 백분위 · 예상 등급</li>
+        <li>희망 대학·학과 수준 vs 내 수준 비교 (예시 커트라인 기준, 차이·부족한 정도 표시)</li>
+        <li>약점 · 오답 원인 분석 (영역별 정답 비율, 틀린 이유 추정)</li>
+        <li>문항별 정답 · 채점 결과, 계산 근거와 한계 표시</li>
+        <li class="off">대학 추천 · 지원 조합표 (프리미엄)</li>
+      </ul>
+      <a class="btn btn-primary" href="https://www.payapp.kr/L/z4qep7" target="_blank" rel="noopener noreferrer">페이앱으로 4,900원 결제하기</a>
+      <button class="btn btn-ghost plan-btn" type="button" data-plan="basic">결제 후 리포트 시작하기</button>
+    </div>
+    <div class="card plan">
+      <h3>프리미엄</h3><p class="desc">상세 리포트 + 구간 상세·대학 추천·지원 조합표</p>
+      <div class="price">9,900원<small> / 1회</small></div>
+      <ul>
+        <li>상세 리포트 전체 포함 (4과목 세트 40문항, 과목별 추정 점수, 희망 대학·학과 수준 비교, 약점·오답 분석)</li>
+        <li>예시 커트라인 기준 안정·적정·상향 구간 상세와 부족한 정도, 가장 낮은 과목 분석</li>
+        <li>대학 추천 (내 종합 추정 백분위와 예시 커트라인 기준)</li>
+        <li>상향·적정·안정 지원 조합표 (예시 데이터 기준)</li>
+      </ul>
+      <a class="btn btn-primary" href="https://www.payapp.kr/L/z4qeq7" target="_blank" rel="noopener noreferrer">페이앱으로 9,900원 결제하기</a>
+      <button class="btn btn-ghost plan-btn" type="button" data-plan="premium">결제 후 프리미엄 시작하기</button>
+    </div>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px;margin-top:16px">※ 결제 버튼을 누르면 페이앱 결제 페이지로 이동합니다. 결제 완료 후 이 페이지로 돌아와 해당 요금제의 ‘결제 후 시작하기’를 눌러 시험을 시작하세요.</p>
+</section>
+
+<!-- data principles -->
+<section>
+  <h2 class="sec-title">문항 데이터 원칙</h2>
+  <p class="sec-sub">과거 시험 자료를 다룰 때는 저작권을 먼저 확인하고, 서비스 문항은 직접 제작합니다.</p>
+  <div class="principles">
+    <div class="card principle"><h3>기출은 복제하지 않기</h3>
+      <p>한국교육과정평가원 기출문항은 비영리 목적 등 제한된 범위에서만 이용이 허용됩니다. 유료 서비스에 그대로 복제해 판매하지 않습니다.</p></div>
+    <div class="card principle"><h3>유형만 참고해 새로 제작</h3>
+      <p>출제 유형·단원·난이도 같은 메타데이터를 분석해, 지문과 문항을 새로 쓴 자체 제작 유사문항으로 샘플과 유료 리포트를 구성합니다.</p></div>
+    <div class="card principle"><h3>허락받은 자료만 확장</h3>
+      <p>공식 자료를 활용할 경우 이용 허락 범위와 출처 표기를 확인한 뒤에만 반영하고, 허락 기록을 남깁니다.</p></div>
+  </div>
+</section>
+
+<!-- legal -->
+<section id="legal">
+  <div class="legal">
+    <h2>법적 고지</h2>
+    <ul>
+      <li><b>자체 제작 문항:</b> 이 서비스의 모든 문항과 지문은 수능 출제 유형을 참고해 새로 제작한 유사문항입니다. 과거 수능 기출문제를 복제·전재한 것이 아닙니다.</li>
+      <li><b>기관과 무관:</b> 본 서비스는 한국교육과정평가원, 교육부, 각 대학과 제휴·승인 관계가 없는 독립 프로토타입입니다.</li>
+      <li><b>무료 샘플 범위:</b> 무료 샘플은 문제 풀어보기만 제공하며 정답·해설·채점 결과를 제공하지 않습니다. 답 확인과 채점은 유료 리포트 영역입니다.</li>
+      <li><b>추정값의 한계:</b> 유료 리포트의 예상 원점수·표준점수·백분위·등급은 과목당 10문항(총 40문항)의 간편 진단으로 계산한 추정값입니다. 실제 수능의 문항 수, 시험 시간, 선택과목, 표준점수 산출 방식과 다르며, 실제 응시자 분포 데이터로 검증된 값이 아닙니다. 실제 수능 결과나 합격을 보장하지 않습니다.</li>
+      <li><b>계산 방식:</b> 추정 백분위는 난이도 가중 정답률(하 1·중 2·상 3)에 자체 환산식을 적용한 값이고, 종합 수준은 네 과목 추정 백분위의 단순 평균입니다. 대학별 과목 반영 비율, 영어·한국사 등급 환산, 탐구 변환표준점수는 적용되지 않았습니다. 영어는 절대평가 등급 기준(원점수 90점 이상 1등급 등)을 적용하며, 영어의 백분위는 비교용 추정값으로 공식 백분위가 아닙니다.</li>
+      <li><b>대학 커트라인은 예시 데이터:</b> 희망 대학·학과 수준 비교와 대학 추천·지원 조합표에 쓰이는 커트라인은 실제 대학 발표 자료가 아닌 프로토타입용 예시 데이터입니다. 실제 커트라인은 대학·학과·전형·연도마다 다르므로, 지원 전에는 각 대학의 공식 모집요강과 최신 입시 결과를 반드시 확인하세요. 안정·적정·상향 구간도 이 예시 데이터와의 차이로 나눈 참고 구간일 뿐, 합격 가능성을 뜻하지 않습니다.</li>
+      <li><b>한국사:</b> 한국사는 실제 수능에서 필수 응시 과목이며 등급만 산출됩니다. 이번 4과목 세트에는 포함되지 않았으므로, 한국사 등급은 결과에 반영되지 않았습니다.</li>
+      <li><b>유료화 원칙:</b> 유료 상품은 자체 제작 문항 기반의 분석·리포트·추천 서비스이며, 타인의 저작물을 판매하지 않습니다. 결제는 페이앱 결제 페이지를 통해 진행되며, 결제·환불 관련 안내는 해당 결제 페이지에서 확인해 주세요.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer>수능 간편 모의고사 프로토타입 · 자체 제작 유사문항 기반 · 유료는 4과목 세트 · 점수는 추정값, 대학 커트라인은 예시 데이터</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">프로토타입 안내</h3>
+    <p id="modalText"></p>
+    <button class="btn btn-primary" id="modalClose" type="button" style="width:100%">확인</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* 자체 제작 유사문항 은행 (기출 복제 아님). d: 난이도 1하 2중 3상 */
+var BANK = {
+korean:{name:"국어",desc:"독서 · 문학 · 문법",max:100,qs:[
+ {a:"독서",d:2,p:"인공지능 번역은 문장을 단어 단위로 바꾸는 데서 출발했지만, 최근에는 문맥 전체를 파악해 어순과 관용 표현까지 조정한다. 그럼에도 법률 문서처럼 한 단어의 의미가 결과를 좌우하는 분야에서는 여전히 전문가의 검수가 요구된다.",
+  q:"윗글의 내용과 일치하는 것은?",o:["초기 인공지능 번역은 문맥 전체를 파악했다.","최근 번역은 관용 표현을 조정할 수 있다.","법률 문서 번역에는 검수가 필요 없다.","단어 단위 번역이 가장 정확하다.","인공지능 번역은 모든 분야에서 전문가를 대체했다."],},
+ {a:"문법",d:2,q:"다음 중 음운 변동이 일어나지 않는 것은?",o:["읽다 [익따]","부엌 [부억]","같이 [가치]","맑다 [막따]","학교 [학교]"],},
+ {a:"문학",d:1,p:"해는 저물고 강물은 말이 없는데\n돌아갈 길은 자꾸만 멀어진다",
+  q:"윗글에 드러난 화자의 정서로 가장 적절한 것은?",o:["설렘","쓸쓸함","분노","자부심","안도감"],},
+ {a:"어휘",d:1,q:"‘그는 회의에서 자신의 주장을 굽히지 않았다.’에서 ‘굽히다’와 의미가 가장 가까운 것은?",
+  o:["꺾다","펴다","접다","숙이다","버리다"],},
+ {a:"독서",d:3,p:"가격이 오르면 수요가 줄어드는 것이 일반적이다. 그러나 명품처럼 가격이 오를수록 오히려 수요가 늘어나는 경우도 있다. 이는 소비자가 가격 자체를 품질과 지위의 신호로 받아들이기 때문이다.",
+  q:"윗글에서 가격 상승 시 수요가 늘어나는 이유로 제시된 것은?",o:["생산 비용이 줄기 때문","가격을 품질·지위의 신호로 보기 때문","공급이 늘어나기 때문","대체재가 많아지기 때문","소득이 증가하기 때문"],},
+ {a:"문법",d:2,q:"다음 중 높임 표현이 바르게 쓰인 문장은?",o:["할머니께서 진지를 먹는다.","선생님, 제가 먼저 가실게요.","아버지께서 책을 읽는다.","어머니께서 나에게 말씀하셨다.","교장 선생님의 말씀이 계시겠습니다."],},
+ {a:"문학",d:2,p:"나는 그날의 일을 아직도 잊지 못한다. 스무 해가 지났지만, 그 목소리만은 어제 일처럼 생생하다.",
+  q:"윗글의 서술상 특징으로 가장 적절한 것은?",o:["전지적 시점으로 인물의 속마음을 모두 드러낸다.","1인칭 화자가 과거를 회상하며 서술한다.","대화만으로 사건을 전개한다.","객관적 묘사만으로 장면을 제시한다.","미래의 일을 예언하듯 서술한다."],},
+ {a:"독서·논리",d:3,q:"‘모든 A는 B이다. 민수는 A이다.’에서 반드시 참이라고 할 수 있는 것은?",
+  o:["민수는 B이다.","모든 B는 A이다.","민수는 B가 아니다.","B인 사람은 모두 민수이다.","A가 아닌 사람은 B가 아니다."],},
+ {a:"화법·작문",d:1,q:"‘학교 급식 잔반 줄이기’를 주제로 한 글의 개요로 가장 적절한 것은?",
+  o:["잔반의 역사 → 세계 음식 문화 → 결론","잔반 현황 → 발생 원인 → 해결 방안 → 기대 효과","급식 메뉴 소개 → 요리법 → 가격 비교","학생 인터뷰 → 교사 인터뷰 → 학부모 인터뷰","잔반의 정의 → 어원 → 맞춤법"],},
+ {a:"언어·매체",d:2,q:"다음 중 매체의 특성을 바르게 설명한 것은?",
+  o:["신문은 실시간 쌍방향 소통에 가장 적합하다.","방송은 문자 정보만 전달할 수 있다.","인터넷 매체는 생산자와 수용자의 경계가 약해질 수 있다.","인쇄 매체는 수정이 가장 쉽다.","모든 매체는 동일한 속도로 정보를 전달한다."],}
+]},
+math:{name:"수학",desc:"수학Ⅰ · 수학Ⅱ 중심",max:100,qs:[
+ {a:"지수·로그",d:1,q:"log₂8 + log₃9 의 값은?",o:["4","5","6","7","8"],},
+ {a:"수열",d:2,q:"첫째항이 3, 공차가 4인 등차수열의 제10항은?",o:["35","39","43","47","51"],},
+ {a:"미분",d:2,q:"함수 f(x)=x³−3x 에서 f′(2)의 값은?",o:["6","9","12","15","18"],},
+ {a:"확률",d:2,q:"주머니에 빨간 공 3개, 파란 공 2개가 있다. 임의로 1개를 꺼낼 때 빨간 공일 확률은?",
+  o:["1/5","2/5","3/5","3/4","2/3"],},
+ {a:"삼각함수",d:2,q:"sin²θ + cos²θ 의 값은? (θ는 실수)",o:["0","1/2","1","2","θ에 따라 다르다"],},
+ {a:"적분",d:3,q:"∫₀¹ (3x²+1) dx 의 값은?",o:["1","2","3","4","5"],},
+ {a:"함수의 극한",d:2,q:"lim (x→2) (x²−4)/(x−2) 의 값은?",o:["0","2","4","8","존재하지 않는다"],},
+ {a:"경우의 수",d:2,q:"서로 다른 5권의 책을 일렬로 나열하는 경우의 수는?",o:["25","60","100","120","240"],},
+ {a:"등비수열",d:3,q:"첫째항이 2, 공비가 3인 등비수열의 첫째항부터 제4항까지의 합은?",
+  o:["54","72","80","90","108"],},
+ {a:"이차함수",d:1,q:"이차함수 y=−(x−2)²+5 의 최댓값은?",o:["−2","2","5","7","9"],}
+]},
+english:{name:"영어",desc:"독해 · 어휘 · 문법",max:100,qs:[
+ {a:"어휘",d:1,q:"Choose the word closest in meaning to “essential.”",
+  o:["optional","necessary","rare","temporary","ordinary"],},
+ {a:"문법",d:2,q:"Choose the grammatically correct sentence.",
+  o:["She don't like coffee.","She doesn't likes coffee.","She doesn't like coffee.","She not like coffee.","She isn't like coffee."],},
+ {a:"독해·주제",d:2,p:"Regular exercise improves not only physical health but also memory and concentration. Even a twenty-minute walk each day can make a noticeable difference.",
+  q:"What is the main idea of the passage?",o:["Walking is the only useful exercise.","Exercise benefits both body and mind.","Memory cannot be improved.","Twenty minutes is too short to matter.","Concentration depends only on sleep."],},
+ {a:"빈칸 추론",d:3,p:"The new library was designed so that natural light could reach every reading desk. As a result, electricity use during the day fell ______.",
+  o:["sharply","rarely","hardly","exactly","nearly"],},
+ {a:"독해·세부",d:2,p:"The museum opens at 9 a.m. on weekdays and at 10 a.m. on weekends. Admission is free for visitors under the age of twelve.",
+  q:"Which of the following is true?",o:["The museum opens earlier on weekends.","Children under twelve enter free.","The museum is closed on weekdays.","Admission is free for everyone.","The museum opens at noon."],},
+ {a:"어휘·문맥",d:2,q:"“Please submit your application before the deadline.” The word “submit” means ______.",
+  o:["cancel","hand in","delay","copy","reject"],},
+ {a:"문법",d:3,q:"Choose the correct sentence.",
+  o:["The book which I bought it yesterday is interesting.","The book that I bought yesterday is interesting.","The book who I bought yesterday is interesting.","The book what I bought yesterday is interesting.","The book I bought it yesterday is interesting."],},
+ {a:"글의 순서",d:3,p:"(A) However, the plan soon faced unexpected costs.\n(B) The city first announced a plan to build a new park.\n(C) In the end, a smaller park was completed two years later.",
+  q:"What is the correct order?",o:["A-B-C","B-A-C","B-C-A","C-A-B","A-C-B"],},
+ {a:"독해·추론",d:2,p:"Tom checked his bag three times before leaving home. He had forgotten his passport on his last trip, and he did not want the same thing to happen again.",
+  q:"Why did Tom check his bag three times?",o:["He bought a new bag.","He wanted to pack more clothes.","He had forgotten his passport before.","His flight was delayed.","He was looking for his phone."],},
+ {a:"대화",d:1,q:"A: Would you like some more tea?\nB: ______",
+  o:["Yes, please. That would be nice.","No, I am not a teacher.","It is on the table.","I went there yesterday.","She likes tea very much."],}
+]},
+inquiry:{name:"탐구",desc:"2과목 선택",max:100,qs:[
+ {a:"사회문화",d:1,q:"다음 중 사회화 기관으로 보기 어려운 것은?",o:["가정","학교","또래 집단","대중 매체","날씨"],},
+ {a:"생활과윤리",d:2,q:"‘최대 다수의 최대 행복’을 도덕 판단의 기준으로 삼는 사상은?",
+  o:["의무론","공리주의","덕 윤리","계약론","실존주의"],},
+ {a:"경제",d:2,q:"다른 조건이 일정할 때, 어떤 재화의 가격이 오르면 일반적으로 그 재화의 수요량은?",
+  o:["증가한다","감소한다","변하지 않는다","무한히 늘어난다","공급량과 같아진다"],},
+ {a:"정치와법",d:1,q:"대한민국 헌법상 국민의 기본권에 해당하지 않는 것은?",
+  o:["평등권","자유권","참정권","사회권","납세의 의무"],},
+ {a:"한국지리",d:2,q:"우리나라에서 여름철에 주로 나타나는 기후 현상은?",
+  o:["시베리아 고기압의 확장","북태평양 고기압의 영향으로 고온 다습","삼한사온","황사의 집중 발생","대륙성 한파"],},
+ {a:"사회문화",d:3,q:"문화 상대주의에 대한 설명으로 가장 적절한 것은?",
+  o:["모든 문화를 하나의 기준으로 서열화한다.","각 문화를 그 사회의 맥락에서 이해하려 한다.","자문화 중심주의와 같은 뜻이다.","문화 간 교류가 불가능하다고 본다.","보편적 인권도 부정해야 한다고 본다."],},
+ {a:"생활과윤리",d:2,q:"칸트의 의무론에서 도덕적 행위의 기준은?",
+  o:["행위의 결과","행위의 동기인 선의지와 의무","다수의 행복","개인의 감정","사회적 관습"],},
+ {a:"경제",d:3,q:"중앙은행이 기준금리를 인상할 때 일반적으로 기대되는 효과는?",
+  o:["대출 수요 증가","물가 상승 압력 완화","통화량 급증","환율의 무조건적 상승","소비의 즉각적 폭증"],},
+ {a:"정치와법",d:2,q:"삼권분립에서 사법권을 담당하는 기관은?",o:["국회","정부","법원","선거관리위원회","감사원"],},
+ {a:"한국사",d:1,q:"훈민정음을 창제한 왕은?",o:["태조","세종","성종","영조","정조"],}
+]}
+};
+
+/* 탐구 세부 과목별 자체 제작 유사문항 (각 5문항) */
+var INQ={
+"생활과윤리":[
+ {d:1,q:"‘최대 다수의 최대 행복’을 도덕 판단의 기준으로 삼는 사상은?",o:["의무론","공리주의","덕 윤리","계약론","실존주의"],ans:1},
+ {d:2,q:"칸트의 의무론에서 도덕적 행위의 기준은?",o:["행위의 결과","다수의 행복","선의지와 의무","개인의 감정","사회적 관습"],ans:2},
+ {d:2,q:"아리스토텔레스의 덕 윤리에서 강조하는 것은?",o:["규칙의 기계적 준수","습관을 통한 품성의 완성","결과만으로 판단","감정의 완전한 억제","법률의 절대성"],ans:1},
+ {d:3,q:"다음 중 생명 윤리 쟁점으로 보기 어려운 것은?",o:["안락사","인공 임신 중절","유전자 편집","장기 이식","도로 교통 법규"],ans:4},
+ {d:2,q:"환경 윤리에서 인간 중심주의에 대한 비판으로 적절한 것은?",o:["인간의 이익만을 기준으로 자연을 도구화한다.","자연의 가치를 지나치게 높인다.","인간의 생존을 부정한다.","과학 기술을 모두 거부한다.","동물에게 투표권을 준다."],ans:0}],
+"사회문화":[
+ {d:1,q:"다음 중 사회화 기관으로 보기 어려운 것은?",o:["가정","학교","또래 집단","대중 매체","날씨"],ans:4},
+ {d:2,q:"문화 상대주의에 대한 설명으로 가장 적절한 것은?",o:["모든 문화를 하나의 기준으로 서열화한다.","각 문화를 그 사회의 맥락에서 이해하려 한다.","자문화 중심주의와 같은 뜻이다.","문화 간 교류를 부정한다.","보편적 인권을 부정해야 한다."],ans:1},
+ {d:2,q:"일탈 행동을 사회적 낙인의 결과로 설명하는 이론은?",o:["기능론","낙인 이론","갈등론","교환 이론","진화론"],ans:1},
+ {d:3,q:"사회 계층 현상에 대한 설명으로 옳은 것은?",o:["모든 사회에서 완전히 사라졌다.","희소 자원의 불평등한 분배와 관련된다.","개인의 노력과 무관하게만 결정된다.","법으로 금지되어 있다.","계층 이동이 불가능하다."],ans:1},
+ {d:2,q:"다수의 응답자에게 같은 질문을 해 자료를 수집하는 연구 방법은?",o:["실험법","참여 관찰법","설문 조사법","문헌 연구법","사례 연구법"],ans:2}],
+"정치와법":[
+ {d:1,q:"삼권분립에서 사법권을 담당하는 기관은?",o:["국회","정부","법원","선거관리위원회","감사원"],ans:2},
+ {d:2,q:"대한민국 헌법상 국민의 기본권에 해당하지 않는 것은?",o:["평등권","자유권","참정권","사회권","납세의 의무"],ans:4},
+ {d:2,q:"일정 연령 이상의 모든 국민에게 선거권을 부여하는 원칙은?",o:["보통 선거","평등 선거","직접 선거","비밀 선거","자유 선거"],ans:0},
+ {d:3,q:"법률의 위헌 여부를 심판하는 기관은?",o:["대법원","헌법재판소","국회","법무부","중앙선거관리위원회"],ans:1},
+ {d:2,q:"계약이 성립하기 위해 일반적으로 필요한 것은?",o:["법원의 판결","청약과 승낙의 합치","국회의 승인","공증인의 서명만","대통령의 재가"],ans:1}],
+"경제":[
+ {d:1,q:"다른 조건이 일정할 때, 재화의 가격이 오르면 일반적으로 수요량은?",o:["증가한다","감소한다","변하지 않는다","무한히 늘어난다","공급량과 같아진다"],ans:1},
+ {d:2,q:"중앙은행이 기준금리를 인상할 때 일반적으로 기대되는 효과는?",o:["대출 수요 증가","물가 상승 압력 완화","통화량 급증","소비의 즉각적 폭증","환율의 무조건적 상승"],ans:1},
+ {d:2,q:"국내총생산(GDP)에 대한 설명으로 옳은 것은?",o:["일정 기간 한 나라 안에서 생산된 최종 재화·서비스의 시장 가치 합계","국민이 해외에서 번 소득만 합한 것","정부 예산의 총액","수출액에서 수입액을 뺀 값","통화량의 총합"],ans:0},
+ {d:3,q:"어떤 선택의 기회비용이란?",o:["실제로 지출한 돈의 총액","포기한 대안 중 가장 큰 가치","미래에 얻을 이익","세금을 제외한 비용","기회 자체의 가격표"],ans:1},
+ {d:2,q:"공장 매연처럼 시장 거래 밖에서 타인에게 피해를 주는 현상은?",o:["공공재","외부 효과","독점","인플레이션","실업"],ans:1}],
+"한국지리":[
+ {d:2,q:"우리나라에서 여름철에 주로 나타나는 기후 현상은?",o:["시베리아 고기압 확장","북태평양 고기압 영향으로 고온 다습","삼한사온","대륙성 한파","황사의 집중 발생"],ans:1},
+ {d:1,q:"우리나라에서 벼농사가 주로 이루어지는 지형은?",o:["고원","평야와 하천 유역","해안 절벽","화산 분화구","사막"],ans:1},
+ {d:2,q:"석회암 지대에 발달하는 지형으로 옳은 것은?",o:["카르스트 지형","빙하 지형","사구","삼각주","해식애"],ans:0},
+ {d:3,q:"도시화에 따라 나타나는 현상으로 보기 어려운 것은?",o:["도시 인구 비율 증가","산업 구조의 서비스업 비중 확대","농촌 인구의 지속적 증가","교통·주택 문제 발생","도시적 생활 양식 확산"],ans:2},
+ {d:2,q:"우리나라 겨울철 기후의 특징으로 옳은 것은?",o:["고온 다습","한랭 건조하고 삼한사온이 나타남","연중 강수량이 균일","열대성 스콜","장마가 길게 이어짐"],ans:1}],
+"물리학Ⅰ":[
+ {d:1,q:"속도의 단위로 옳은 것은?",o:["kg","m/s","N","J","W"],ans:1},
+ {d:2,q:"질량 2kg인 물체에 10N의 힘을 가할 때 가속도는?",o:["2m/s²","5m/s²","10m/s²","20m/s²","0.2m/s²"],ans:1},
+ {d:2,q:"마찰이 없을 때 낙하하는 물체에서 일정하게 보존되는 것은?",o:["운동 에너지","위치 에너지","역학적 에너지","속도","높이"],ans:2},
+ {d:3,q:"파동의 속력이 일정할 때 진동수가 2배가 되면 파장은?",o:["2배","4배","1/2배","변하지 않음","0"],ans:2},
+ {d:2,q:"전압 12V, 저항 4Ω인 회로에 흐르는 전류는?",o:["1A","2A","3A","4A","48A"],ans:2}],
+"화학Ⅰ":[
+ {d:1,q:"물의 화학식은?",o:["CO₂","H₂O","O₂","NaCl","CH₄"],ans:1},
+ {d:2,q:"1몰(mol)에 들어 있는 입자의 수에 가장 가까운 것은?",o:["6.02×10²³","3.0×10⁸","1.6×10⁻¹⁹","9.8","22.4"],ans:0},
+ {d:2,q:"pH가 7보다 작은 용액의 성질은?",o:["염기성","중성","산성","알칼리성","완충성"],ans:2},
+ {d:3,q:"원자 번호를 결정하는 것은?",o:["중성자 수","전자 껍질 수","양성자 수","질량수","동위 원소 수"],ans:2},
+ {d:2,q:"물질이 전자를 잃는 반응을 무엇이라 하는가?",o:["환원","산화","중화","침전","증류"],ans:1}],
+"생명과학Ⅰ":[
+ {d:1,q:"세포에서 에너지(ATP) 생산을 주로 담당하는 소기관은?",o:["핵","미토콘드리아","리보솜","골지체","세포벽"],ans:1},
+ {d:2,q:"DNA를 구성하는 염기가 아닌 것은?",o:["아데닌","구아닌","사이토신","유라실","타이민"],ans:3},
+ {d:2,q:"광합성이 일어나는 장소는?",o:["미토콘드리아","엽록체","핵","액포","세포막"],ans:1},
+ {d:3,q:"우성 형질에 대한 설명으로 옳은 것은?",o:["항상 더 흔하게 나타난다.","이형 접합에서도 표현형으로 나타난다.","열성보다 생존에 유리하다.","돌연변이로만 생긴다.","자손에게 전달되지 않는다."],ans:1},
+ {d:2,q:"혈당량을 낮추는 호르몬은?",o:["글루카곤","인슐린","아드레날린","티록신","성장 호르몬"],ans:1}],
+"지구과학Ⅰ":[
+ {d:1,q:"지구 내부 구조 중 우리가 딛고 있는 가장 바깥층은?",o:["내핵","외핵","맨틀","지각","암석권 하부"],ans:3},
+ {d:2,q:"판 구조론에서 판이 서로 멀어지는 경계에서 주로 나타나는 것은?",o:["해령과 새로운 해양 지각 생성","습곡 산맥만 형성","지진의 완전한 소멸","대륙의 충돌","해구의 소멸"],ans:0},
+ {d:2,q:"날씨 현상이 주로 일어나는 대기층은?",o:["성층권","대류권","중간권","열권","외기권"],ans:1},
+ {d:3,q:"지진의 규모에 대한 설명으로 옳은 것은?",o:["관측 지점마다 다르게 측정된다.","지진 자체의 에너지 크기를 나타낸다.","진도와 같은 개념이다.","피해 정도만을 뜻한다.","거리와 함께 커진다."],ans:1},
+ {d:2,q:"우리나라 동해안을 따라 북상하는 따뜻한 해류는?",o:["한류","쿠로시오 해류","리만 해류","캘리포니아 해류","페루 해류"],ans:1}]
+};
+var ANS={korean:[1,4,1,0,1,3,1,0,1,2],math:[1,1,1,2,2,1,2,3,2,2],
+english:[1,2,1,0,1,1,1,1,2,0],inquiry:[4,1,1,4,1,1,1,1,2,1]};
+/* 예시 커트라인(백분위 기준, 프로토타입용) */
+var SCHOOLS={"서울대학교":97,"연세대학교":95,"고려대학교":95,"성균관대학교":93,"한양대학교":92,
+"서강대학교":92,"중앙대학교":90,"서울시립대학교":90,"이화여자대학교":90,"경희대학교":89,
+"한국외국어대학교":88,"건국대학교":87,"숙명여자대학교":87,"동국대학교":86,"홍익대학교":85,
+"부산대학교":85,"인하대학교":84,"아주대학교":84,"경북대학교":84,"전남대학교":82,"충남대학교":82,
+"전북대학교":81,"강원대학교":78,"제주대학교":76};
+var DEPTS={"의예과":3,"치의예과":3,"약학과":2,"수의예과":2,"컴퓨터공학과":1,"인공지능학과":1,
+"전자공학과":1,"경영학과":1,"경제학과":0,"기계공학과":0,"화학공학과":0,"건축학과":0,"간호학과":0,
+"심리학과":0,"미디어커뮤니케이션학과":0,"사범계열":-1,"생명과학과":-1,"정치외교학과":-1,
+"국어국문학과":-2,"사회복지학과":-2};
+var PLAN_NAME={free:"무료 샘플",basic:"상세 리포트 4,900원",premium:"프리미엄 9,900원"};
+var state={subject:"korean",plan:"free",len:5,qs:[],answers:[],cur:0,timer:null,seconds:0,submitted:false,
+name:"",school:"",dept:"",inquiry:["생활과윤리","사회문화"]};
+var $=function(id){return document.getElementById(id)};
+
+/* setup UI */
+var chipsEl=$("subjectChips");
+Object.keys(BANK).forEach(function(k){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip";b.dataset.subject=k;
+  b.setAttribute("aria-pressed",k===state.subject?"true":"false");
+  b.innerHTML=BANK[k].name+"<small>"+BANK[k].desc+"</small>";
+  b.addEventListener("click",function(){
+    state.subject=k;
+    chipsEl.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.subject===k?"true":"false")});
+    syncPlanUI();
+    updateSummary();
+  });
+  chipsEl.appendChild(b);
+});
+Object.keys(SCHOOLS).forEach(function(n){var o=document.createElement("option");o.value=n;$("schoolList").appendChild(o)});
+Object.keys(DEPTS).forEach(function(n){var o=document.createElement("option");o.value=n;$("deptList").appendChild(o)});
+Object.keys(INQ).forEach(function(name){
+  var b=document.createElement("button");
+  b.type="button";b.className="inq-chip";b.textContent=name;b.dataset.inq=name;
+  b.setAttribute("aria-pressed",state.inquiry.indexOf(name)>=0?"true":"false");
+  b.addEventListener("click",function(){
+    var i=state.inquiry.indexOf(name);
+    if(i>=0)state.inquiry.splice(i,1);
+    else if(state.inquiry.length<2)state.inquiry.push(name);
+    else{state.inquiry.shift();state.inquiry.push(name)}
+    syncInquiry();updateSummary();
+  });
+  $("inqChips").appendChild(b);
+});
+function syncInquiry(){
+  $("inqChips").querySelectorAll(".inq-chip").forEach(function(c){
+    c.setAttribute("aria-pressed",state.inquiry.indexOf(c.dataset.inq)>=0?"true":"false")});
+  $("inqHint").textContent="탐구는 2과목을 선택합니다. 현재 "+state.inquiry.length+" / 2과목 선택"
+    +(state.inquiry.length?" — "+state.inquiry.join(" · "):"")
+    +". 한국사는 실제 수능 필수 등급 과목이며 이번 세트에는 포함되지 않습니다.";
+}
+syncInquiry();
+$("planSeg").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){setPlan(b.dataset.plan)});
+});
+function setPlan(plan){
+  state.plan=plan;
+  $("planSeg").querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.plan===plan?"true":"false")});
+  syncPlanUI();
+  updateSummary();
+}
+function syncPlanUI(){
+  var paid=state.plan!=="free";
+  $("subjectPicker").style.display=paid?"none":"block";
+  $("paidSetBox").style.display=paid?"block":"none";
+  $("subjectFieldLabel").innerHTML=paid
+    ? '<span class="no">3</span>유료 시험 과목 구성 — 4과목 세트 (선택 불가)'
+    : '<span class="no">3</span>무료 샘플 과목 선택';
+  $("inquiryPicker").style.display=(paid||state.subject==="inquiry")?"block":"none";
+}
+function subjectLabel(){
+  if(state.plan!=="free")return "국어·수학·영어·탐구 4과목 세트";
+  return state.subject==="inquiry"
+    ? "탐구("+state.inquiry.join("·")+")"
+    : BANK[state.subject].name;
+}
+function updateSummary(){
+  if(state.plan==="free"){
+    $("setupSummary").textContent=subjectLabel()+" · 무료 샘플 5문항 · 약 5분 · 답·채점은 유료 리포트에서 확인";
+    $("startBtn").textContent="샘플 문제 풀어보기 →";
+  }else{
+    $("setupSummary").textContent="국어·수학·영어·탐구("+state.inquiry.join("·")+") 4과목 세트 · 총 40문항 · "
+      +PLAN_NAME[state.plan]+" · 과목별 추정 점수 + 희망 대학·학과 수준 비교(예시 커트라인 기준)"
+      +(state.plan==="premium"?" + 구간 상세·대학 추천·지원 조합표":"");
+    $("startBtn").textContent="4과목 세트 시험 시작하기 →";
+  }
+}
+updateSummary();syncPlanUI();
+
+/* exam flow: 난이도 균형 있게 섞어 출제 (하→상 순환) */
+function tagQs(key,qs){
+  return qs.map(function(q){
+    var c=Object.assign({},q);c.subj=key;
+    c.subjName=key==="inquiry"?"탐구":BANK[key].name;
+    return c;
+  });
+}
+function bankQs(key){
+  return tagQs(key,BANK[key].qs.map(function(q,i){
+    var c=Object.assign({},q);c.ans=ANS[key][i];return c;
+  }));
+}
+function inquiryQs(){
+  var pool=[];
+  state.inquiry.forEach(function(name){
+    INQ[name].forEach(function(q){var c=Object.assign({},q);c.a=name;pool.push(c)});
+  });
+  return tagQs("inquiry",pool);
+}
+function buildPaidQuestions(){
+  return bankQs("korean").concat(bankQs("math"),bankQs("english"),inquiryQs());
+}
+function pickQuestions(subject,len){
+  if(subject==="inquiry"){
+    var pool=inquiryQs();
+    if(len>=pool.length)return pool;
+    return [pool[0],pool[5],pool[1],pool[6],pool[2]].filter(Boolean).slice(0,len);
+  }
+  var all=bankQs(subject);
+  if(len>=all.length)return all;
+  var byD={1:[],2:[],3:[]};
+  all.forEach(function(q){byD[q.d].push(q)});
+  var picked=[],order=[1,2,3,2,1,3,2,1,3,2],i=0;
+  while(picked.length<len&&i<40){
+    var d=order[i%order.length];i++;
+    if(byD[d].length)picked.push(byD[d].shift());
+  }
+  return picked;
+}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+$("startBtn").addEventListener("click",function(){
+  state.name=$("nameInput").value.trim();
+  state.school=$("schoolInput").value.trim();
+  state.dept=$("deptInput").value.trim();
+  var warn=$("formWarn");warn.style.display="none";
+  ["nameInput","schoolInput","deptInput"].forEach(function(id){$(id).classList.remove("invalid")});
+  if(state.plan!=="free"){
+    var missing=[];
+    if(!state.name)missing.push(["nameInput","이름"]);
+    if(!state.school)missing.push(["schoolInput","희망 목표 학교"]);
+    if(!state.dept)missing.push(["deptInput","희망 학과"]);
+    if(missing.length){
+      missing.forEach(function(m){$(m[0]).classList.add("invalid")});
+      warn.textContent="유료 리포트("+PLAN_NAME[state.plan]+")는 시험 전에 "+missing.map(function(m){return m[1]}).join(", ")+" 입력이 필요합니다. 입력 후 다시 시작해 주세요.";
+      warn.style.display="block";
+      $(missing[0][0]).focus();
+      warn.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+  }
+  if((state.plan!=="free"||state.subject==="inquiry")&&state.inquiry.length!==2){
+    warn.textContent="탐구는 2과목을 선택해야 합니다. 현재 "+state.inquiry.length+"과목이 선택되어 있습니다.";
+    warn.style.display="block";
+    $("inquiryPicker").scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  state.len=state.plan==="free"?5:40;
+  state.qs=state.plan==="free"?pickQuestions(state.subject,state.len):buildPaidQuestions();
+  state.answers=new Array(state.qs.length).fill(-1);
+  state.cur=0;state.seconds=0;state.submitted=false;
+  $("resultView").style.display="none";
+  $("examView").style.display="block";
+  $("timer").textContent="00:00";
+  clearInterval(state.timer);
+  state.timer=setInterval(function(){state.seconds++;$("timer").textContent=fmtTime(state.seconds)},1000);
+  renderQ();
+  $("examView").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+var CIRC=["①","②","③","④","⑤"];
+var DNAME={1:"난이도 하",2:"난이도 중",3:"난이도 상"};
+function renderQ(){
+  var q=state.qs[state.cur],n=state.qs.length;
+  var subjTotal=state.qs.filter(function(x){return x.subj===q.subj}).length;
+  var subjIdx=state.qs.slice(0,state.cur+1).filter(function(x){return x.subj===q.subj}).length;
+  $("examMeta").innerHTML=(state.plan==="free"?subjectLabel()+" 무료 샘플":q.subjName+" · 4과목 세트")
+    +" <span>· "+q.subjName+" "+subjIdx+" / "+subjTotal+"문항 · 전체 "+(state.cur+1)+" / "+n+"</span>";
+  $("progressBar").style.width=((state.cur+1)/n*100)+"%";
+  $("qTags").innerHTML='<span class="tag">'+q.subjName+'</span><span class="tag">'+q.a+'</span><span class="tag diff">'+DNAME[q.d]+'</span><span class="tag">자체 제작 유사문항</span>';
+  if(q.p){$("passage").hidden=false;$("passage").textContent=q.p}else{$("passage").hidden=true}
+  $("qText").textContent=(state.cur+1)+". "+q.q;
+  var opts=$("opts");opts.innerHTML="";
+  q.o.forEach(function(text,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";
+    b.setAttribute("aria-pressed",state.answers[state.cur]===i?"true":"false");
+    b.innerHTML='<span class="circ">'+(i+1)+'</span><span></span>';
+    b.lastChild.textContent=text;
+    b.addEventListener("click",function(){
+      state.answers[state.cur]=i;$("warnBox").style.display="none";renderQ();
+    });
+    opts.appendChild(b);
+  });
+  $("prevBtn").disabled=state.cur===0;
+  $("prevBtn").style.opacity=state.cur===0?.45:1;
+  $("nextBtn").textContent=state.cur===n-1?"마지막 문항":"다음 →";
+  $("nextBtn").disabled=state.cur===n-1;
+  $("nextBtn").style.opacity=state.cur===n-1?.45:1;
+  var pal=$("palGrid");pal.innerHTML="";
+  state.qs.forEach(function(_,i){
+    var b=document.createElement("button");b.type="button";b.textContent=i+1;
+    if(state.answers[i]>=0)b.className="done";
+    if(i===state.cur)b.classList.add("cur");
+    b.setAttribute("aria-label",(i+1)+"번 문항으로 이동");
+    b.addEventListener("click",function(){state.cur=i;renderQ()});
+    pal.appendChild(b);
+  });
+  var done=state.answers.filter(function(a){return a>=0}).length;
+  $("palInfo").textContent=done+" / "+n+"문항 답안 선택 완료";
+  $("submitBtn").textContent=state.plan==="free"?"풀이 마치기":"답안 제출하고 결과 보기";
+}
+$("prevBtn").addEventListener("click",function(){if(state.cur>0){state.cur--;renderQ()}});
+$("nextBtn").addEventListener("click",function(){if(state.cur<state.qs.length-1){state.cur++;renderQ()}});
+$("quitBtn").addEventListener("click",function(){
+  clearInterval(state.timer);$("examView").style.display="none";
+  $("diagnosis").scrollIntoView({behavior:"smooth"});
+});
+$("submitBtn").addEventListener("click",function(){
+  var blank=state.answers.filter(function(a){return a<0}).length;
+  if(blank>0&&!state.submitted){
+    state.submitted=true;
+    var w=$("warnBox");
+    w.style.display="block";
+    w.textContent="아직 답을 고르지 않은 문항이 "+blank+"개 있습니다. 그대로 마치려면 ‘풀이 마치기’를 한 번 더 눌러 주세요.";
+    w.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  finishExam();
+});
+
+/* 채점·추정 환산 (유료 리포트, 4과목 세트) */
+function englishGrade(raw){
+  if(raw>=90)return 1; if(raw>=80)return 2; if(raw>=70)return 3; if(raw>=60)return 4;
+  if(raw>=50)return 5; if(raw>=40)return 6; if(raw>=30)return 7; if(raw>=20)return 8; return 9;
+}
+function levelText(p){
+  return "상위 약 "+Math.max(1,100-p)+"% 수준 · 백분위 기준 "+gradeFromPercentile(p)+"등급 구간";
+}
+function gradeFromPercentile(p){
+  if(p>=96)return 1; if(p>=89)return 2; if(p>=77)return 3; if(p>=60)return 4;
+  if(p>=40)return 5; if(p>=23)return 6; if(p>=11)return 7; if(p>=4)return 8; return 9;
+}
+function scoreExam(){
+  var keys=["korean","math","english","inquiry"];
+  var areas={},wrong=[],totalCorrect=0;
+  var subjects=keys.map(function(key){
+    var gotW=0,totW=0,correct=0,total=0;
+    state.qs.forEach(function(q,i){
+      if(q.subj!==key)return;
+      total++;totW+=q.d;
+      var areaKey=q.subjName+" · "+q.a;
+      if(!areas[areaKey])areas[areaKey]={ok:0,total:0};
+      areas[areaKey].total++;
+      if(state.answers[i]===q.ans){gotW+=q.d;correct++;areas[areaKey].ok++}
+      else wrong.push({q:q,i:i});
+    });
+    totalCorrect+=correct;
+    var ratio=totW?gotW/totW:0;
+    var percentile=Math.max(1,Math.min(99,Math.round(5+ratio*94)));
+    var raw=Math.round(ratio*100);
+    var std=key==="english"?null:(key==="inquiry"?Math.round(25+ratio*45):Math.round(50+ratio*90));
+    var grade=key==="english"?englishGrade(raw):gradeFromPercentile(percentile);
+    var name=key==="inquiry"?"탐구("+state.inquiry.join("·")+")":BANK[key].name;
+    return {key:key,name:name,total:total,correct:correct,ratio:ratio,percentile:percentile,
+      raw:raw,std:std,grade:grade,totW:totW};
+  });
+  var percentile=Math.round(subjects.reduce(function(a,x){return a+x.percentile},0)/subjects.length);
+  var sensitivity=subjects.reduce(function(a,x){return a+(x.totW?(2/x.totW*94)/4:0)},0);
+  return {subjects:subjects,percentile:percentile,grade:gradeFromPercentile(percentile),
+    correct:totalCorrect,total:state.qs.length,areas:areas,wrong:wrong,
+    sensitivity:Math.round(sensitivity*10)/10};
+}
+function targetCutoff(){
+  var knownSchool=Object.prototype.hasOwnProperty.call(SCHOOLS,state.school);
+  var knownDept=Object.prototype.hasOwnProperty.call(DEPTS,state.dept);
+  var base=knownSchool?SCHOOLS[state.school]:85;
+  var off=knownDept?DEPTS[state.dept]:0;
+  return {cut:Math.min(99,base+off),estimated:!knownSchool||!knownDept,knownSchool:knownSchool,knownDept:knownDept};
+}
+function verdictOf(diff){
+  if(diff>=3)return {cls:"ok",label:"예시 기준 여유 구간 (안정)",head:"예시 커트라인보다 내 추정 수준이 높아요"};
+  if(diff>=0)return {cls:"ok",label:"예시 기준 근접 구간 (적정)",head:"예시 커트라인과 내 추정 수준이 비슷해요"};
+  if(diff>=-4)return {cls:"challenge",label:"예시 기준 부족 구간 (상향 도전)",head:"예시 커트라인보다 내 추정 수준이 조금 낮아요"};
+  return {cls:"hard",label:"예시 기준 큰 차이",head:"예시 커트라인과 내 추정 수준의 차이가 커요"};
+}
+/* 프리미엄: 안정·적정·상향 도전 위치와 부족한 점수 상세 */
+function premiumVerdictDetail(r,t,diff,needRaw){
+  var cat=diff>=3?"safe":(diff>=0?"fit":"up");
+  function cell(cls,title,desc){
+    return '<div class="tier-cell '+cls+(cat===cls?" active":"")+'"><b>'+title+'</b><span>'+desc+'</span></div>';
+  }
+  var need;
+  if(diff<0){
+    need='예시 커트라인까지 종합 추정 백분위 <span>'+(-diff)+'점</span> 차이입니다. 네 과목에 고르게 나눈다고 가정하면 과목당 평균 약 <span>'+needRaw+'점</span>(100점 만점 환산) 차이로, 실제 필요한 점수와는 다를 수 있습니다.';
+  }else if(diff<3){
+    need='예시 커트라인보다 <span>'+diff+'점</span> 높습니다. 이 페이지의 여유 구간 기준(예시 커트라인 +3점)까지는 백분위 '+(3-diff)+'점 차이입니다.';
+  }else{
+    need='예시 커트라인보다 <span>'+diff+'점</span> 높아 여유 구간에 속합니다. 다만 추정 오차와 실제 커트라인 차이에 따라 결과는 달라질 수 있습니다.';
+  }
+  return '<div class="tier-scale">'
+    +cell("safe","안정 (여유)","예시 커트라인보다 3점 이상 높음")
+    +cell("fit","적정 (근접)","예시 커트라인 이상, 차이 3점 미만")
+    +cell("up","상향 도전 (부족)","예시 커트라인보다 낮음")
+    +'</div><div class="need-points">'+esc(state.school)+' '+esc(state.dept)+' — '+need+'</div>';
+}
+function causeOf(item){
+  if(state.answers[item.i]<0)return "미응답 — 시간 배분 문제일 수 있어요";
+  if(item.q.d===3)return "고난도 문항 — 심화 유형 연습이 필요해요";
+  if(item.q.d===1)return "기본 문항 오답 — 개념 확인이나 실수 점검부터 하세요";
+  return "개념 적용 부족으로 추정 — 해당 단원 유형을 다시 풀어보세요";
+}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function renderPaid(){
+  var r=scoreExam(),t=targetCutoff(),diff=r.percentile-t.cut,v=verdictOf(diff);
+  var needPer=diff<0?Math.max(1,Math.ceil(-diff*100/94)):0;
+  var off=Object.prototype.hasOwnProperty.call(DEPTS,state.dept)?DEPTS[state.dept]:0;
+  var nearest=Object.keys(SCHOOLS).map(function(n){
+    return {name:n,cut:Math.min(99,SCHOOLS[n]+off)};
+  }).sort(function(a,b){return Math.abs(a.cut-r.percentile)-Math.abs(b.cut-r.percentile)})[0];
+  var lowest=r.subjects.slice().sort(function(a,b){return a.percentile-b.percentile})[0];
+  var html="";
+  /* 종합 요약 */
+  html+='<div class="card result-hero">'
+    +'<div class="big-grade"><div><small>종합 참고 등급</small><br><b>'+r.grade+'</b><br><span>등급 구간</span></div></div>'
+    +'<div style="width:100%"><p style="margin:0;font-size:19px;font-weight:800">'
+    +esc(state.name)+'님, '+esc(state.school)+' '+esc(state.dept)+' 수준과 내 수준을 비교했어요</p>'
+    +'<p style="margin:8px 0 0;color:var(--muted)">'+v.head+'. 국어·수학·영어·탐구 4과목 세트 '+r.total+'문항 중 '+r.correct+'문항 정답이며, 종합 수준은 네 과목 추정 백분위의 단순 평균입니다. 아래 점수는 모두 추정값이고, 대학 커트라인은 실제 자료가 아닌 예시 데이터입니다.</p>'
+    +'<div class="result-nums">'
+    +'<div class="rnum"><b>'+r.percentile+'</b><span>내 종합 추정 백분위 (4과목 평균)</span></div>'
+    +'<div class="rnum"><b>상위 약 '+Math.max(1,100-r.percentile)+'%</b><span>내 추정 수준</span></div>'
+    +'<div class="rnum"><b>'+t.cut+'</b><span>희망 대학·학과 예시 커트라인 (백분위)</span></div>'
+    +'<div class="rnum"><b>'+(diff>0?"+":"")+diff+'점</b><span>예시 커트라인과의 차이</span></div>'
+    +'</div></div></div>';
+  /* 과목별 결과 */
+  html+='<div class="card panel" style="margin-top:18px"><h3>과목별 추정 결과</h3>'
+    +'<p class="sub">과목당 10문항으로 계산한 추정값입니다. 영어는 절대평가 등급 기준을 적용했고, 영어 백분위는 비교용 추정값으로 공식 백분위가 아닙니다. 탐구 원점수는 선택 2과목 합산을 100점으로 환산했고, 탐구 표준점수는 과목 평균 추정값입니다.</p>'
+    +'<div class="subj-grid">';
+  r.subjects.forEach(function(x){
+    html+='<div class="subj-card"><h4>'+esc(x.name)+'</h4>'
+      +'<div class="sc-grade">'+x.grade+'등급 <span style="font-size:14px;color:var(--muted);font-weight:800">예상</span></div>'
+      +'<dl>'
+      +'<div><dt>정답</dt><dd>'+x.correct+' / '+x.total+'문항</dd></div>'
+      +'<div><dt>예상 원점수</dt><dd>'+x.raw+'점 (100점 환산)</dd></div>'
+      +'<div><dt>예상 표준점수</dt><dd>'+(x.std===null?"절대평가 과목":x.std+"점 (추정)")+'</dd></div>'
+      +'<div><dt>추정 백분위</dt><dd>'+x.percentile+(x.key==="english"?" (비교용 추정)":"")+'</dd></div>'
+      +'<div><dt>수준</dt><dd>'+levelText(x.percentile)+'</dd></div>'
+      +'</dl></div>';
+  });
+  html+='</div></div>';
+  /* 희망 대학·학과 수준 vs 내 수준 */
+  html+='<div class="card verdict"><span class="verdict-badge '+v.cls+'">'+v.label+'</span>'
+    +'<h3>'+esc(state.school)+' '+esc(state.dept)+' 수준 vs 지금 내 수준</h3>'
+    +'<p>희망 대학·학과 수준은 이 페이지의 예시 커트라인 데이터로 표시한 값입니다. 실제 대학이 발표한 커트라인이 아니며, 실제 수준은 학과·전형·연도마다 다릅니다.</p>'
+    +'<div class="level-grid">'
+    +'<div class="level-card target"><div class="lc-label">희망 대학·학과 수준 (예시 커트라인)</div>'
+    +'<div class="lc-name">'+esc(state.school)+' '+esc(state.dept)+'</div>'
+    +'<div class="lc-big">'+t.cut+' <small>백분위</small></div>'
+    +'<p>'+levelText(t.cut)+'에 해당하는 수준으로 표시됩니다.</p>'
+    +'<div class="level-bar"><i class="t" style="width:'+t.cut+'%"></i></div></div>'
+    +'<div class="level-card mine"><div class="lc-label">지금 내 수준 (4과목 세트 종합 추정)</div>'
+    +'<div class="lc-name">'+esc(state.name)+'님 종합</div>'
+    +'<div class="lc-big">'+r.percentile+' <small>추정 백분위</small></div>'
+    +'<p>'+levelText(r.percentile)+'으로 추정됩니다. 네 과목 추정 백분위의 단순 평균이며, 대학별 과목 반영 비율은 적용되지 않았습니다.</p>'
+    +'<div class="level-bar"><i class="m" style="width:'+r.percentile+'%"></i></div></div>'
+    +'</div>'
+    +'<div class="need-points">'
+    +(diff>0
+      ? '내 종합 추정 백분위가 예시 커트라인보다 <span>'+diff+'점</span> 높습니다. 다만 추정 오차와 실제 커트라인 차이에 따라 실제 결과는 달라질 수 있습니다.'
+      : diff===0
+      ? '내 종합 추정 백분위가 예시 커트라인과 <span>같습니다</span>. 추정 오차를 감안하면 실제 위치는 이보다 높거나 낮을 수 있습니다.'
+      : '내 종합 추정 백분위가 예시 커트라인보다 <span>'+(-diff)+'점</span> 낮습니다. 네 과목에 고르게 나눈다고 가정하면 과목당 평균 약 <span>'+needPer+'점</span>(100점 만점 환산) 차이로, 실제로 필요한 점수와는 다를 수 있습니다.')
+    +'</div>'
+    +'<p style="margin-top:14px">예시 목록에서 지금 내 종합 추정 수준과 가장 가까운 대학 수준은 <b>'+esc(nearest.name)+' '+esc(state.dept)+'</b> 예시 커트라인 백분위 '+nearest.cut+'입니다(내 추정과 '+(nearest.cut===r.percentile?"같음":Math.abs(nearest.cut-r.percentile)+"점 차이")+'). 이는 예시 데이터 안에서의 위치 비교일 뿐, 실제 그 대학의 수준이나 합격 가능성을 뜻하지 않습니다.</p>'
+    +(t.estimated?'<p style="margin-top:10px;color:var(--red);font-weight:800">입력한 '+(t.knownSchool?"학과":"학교")+'가 예시 목록에 없어 예시 평균값으로 비교했습니다. 이 경우 비교 결과의 신뢰도는 더 낮습니다.</p>':'')
+    +(state.plan==="premium" ? premiumVerdictDetail(r,t,diff,needPer) : '')
+    +'</div>';
+  /* 계산 근거와 한계 */
+  html+='<div class="basis"><h3>계산 근거와 한계 — 결과를 보기 전에 확인하세요</h3><ul>'
+    +'<li><b>문항 수:</b> 과목당 10문항, 총 40문항의 간편 진단입니다. 실제 수능보다 문항 수가 적어, 계산상 중 난이도 문항 1개의 정오답만으로 종합 추정 백분위가 약 ±'+r.sensitivity+'점 바뀔 수 있습니다.</li>'
+    +'<li><b>추정 백분위:</b> 난이도 가중 정답률(하 1·중 2·상 3)에 자체 환산식(5 + 가중 정답률 × 94, 1~99로 제한)을 적용한 값입니다. 실제 응시자 분포 데이터로 검증된 값이 아닙니다.</li>'
+    +'<li><b>예상 원점수·표준점수:</b> 원점수는 가중 정답률 × 100, 표준점수는 국어·수학 50 + 가중 정답률 × 90, 탐구 25 + 가중 정답률 × 45로 계산한 자체 추정 환산값입니다. 실제 수능의 표준점수 산출 방식과 다릅니다.</li>'
+    +'<li><b>영어·종합:</b> 영어 등급은 절대평가 기준(원점수 90점 이상 1등급 등)을 적용했고 영어 백분위는 비교용 추정입니다. 종합 수준은 네 과목 추정 백분위의 단순 평균으로, 대학별 과목 반영 비율, 영어·한국사 등급 환산, 탐구 변환표준점수는 적용되지 않았습니다.</li>'
+    +'<li><b>대학 커트라인:</b> 실제 발표 자료가 아닌 예시 데이터입니다. 안정·적정·상향 구간은 이 예시값과의 차이로 나눈 참고 구간일 뿐 합격 가능성을 뜻하지 않습니다. 실제 지원 전에는 각 대학의 공식 모집요강과 최신 입시 결과를 확인하세요.</li>'
+    +'<li><b>한국사:</b> 실제 수능 필수 응시 등급 과목이지만 이번 세트에는 포함되지 않아 결과에 반영되지 않았습니다.</li>'
+    +'</ul></div>';
+  /* 약점·오답 원인 */
+  html+='<div class="result-grid"><div class="card panel"><h3>영역별 약점</h3>'
+    +'<p class="sub">영역별 정답 비율입니다. 문항 수가 적은 영역은 비율이 크게 흔들릴 수 있습니다.</p>';
+  Object.keys(r.areas).forEach(function(a){
+    var ar=r.areas[a],pct=Math.round(ar.ok/ar.total*100);
+    var cls=pct>=70?"":(pct>=40?"mid":"low");
+    html+='<div class="bar-row"><span>'+esc(a)+'</span><div class="bar"><i class="'+cls+'" style="width:'+pct+'%"></i></div><span>'+ar.ok+'/'+ar.total+'</span></div>';
+  });
+  html+='</div><div class="card panel"><h3>오답 원인 분석</h3>'
+    +'<p class="sub">틀린 문항의 정답과 원인 추정입니다. 원인 추정은 난이도와 응답 여부만으로 나눈 참고 분류입니다.</p>';
+  if(!r.wrong.length){
+    html+='<p style="color:var(--muted);margin:0">틀린 문항이 없습니다.</p>';
+  }else{
+    html+='<details class="wrong-details"><summary>틀린 문항 '+r.wrong.length+'개 정답·원인 보기</summary>';
+    r.wrong.forEach(function(item){
+      html+='<div class="review-item"><span class="mark no">오답</span> '
+        +'<span class="tag">'+esc(item.q.subjName)+'</span> <span class="tag">'+esc(item.q.a)+'</span> <span class="tag diff">'+DNAME[item.q.d]+'</span>'
+        +'<p class="rq">'+(item.i+1)+'. '+esc(item.q.q)+'</p>'
+        +'<p>내 답: <b>'+(state.answers[item.i]<0?"미응답":CIRC[state.answers[item.i]]+" "+esc(item.q.o[state.answers[item.i]]))+'</b></p>'
+        +'<p>정답: <b>'+CIRC[item.q.ans]+" "+esc(item.q.o[item.q.ans])+'</b></p>'
+        +'<p>오답 원인 추정: '+causeOf(item)+'</p></div>';
+    });
+    html+='</details>';
+  }
+  html+='</div></div>';
+  /* 프리미엄: 대학 추천·지원 조합표 */
+  if(state.plan==="premium"){
+    var rows=Object.keys(SCHOOLS).map(function(n){
+      return {name:n,cut:Math.min(99,SCHOOLS[n]+off)};
+    });
+    function pick(test,sortDesc){
+      var c=rows.filter(test).sort(function(a,b){return sortDesc?b.cut-a.cut:a.cut-b.cut});
+      return c.length?c[0]:null;
+    }
+    var combo=[
+      {tier:"상향",cls:"up",row:pick(function(x){return x.cut>r.percentile&&x.cut<=r.percentile+5},false)
+        ||pick(function(x){return x.cut>r.percentile},false)},
+      {tier:"적정",cls:"fit",row:pick(function(x){return x.cut<=r.percentile&&x.cut>=r.percentile-3},true)
+        ||pick(function(x){return x.cut<=r.percentile},true)},
+      {tier:"안정",cls:"safe",row:pick(function(x){return x.cut<r.percentile-3},true)}
+    ];
+    html+='<div class="card panel" style="margin-top:18px"><h3>대학 추천 · 지원 조합표 (예시 데이터 기준)</h3>'
+      +'<p class="sub">내 종합 추정 백분위 '+r.percentile+'과 희망 학과('+esc(state.dept)+')의 예시 커트라인으로 나눈 참고 조합입니다. 실제 대학 수준이나 합격 가능성을 뜻하지 않습니다.</p>'
+      +'<div class="need-points" style="margin:0 0 16px">가장 낮은 과목은 <span>'+esc(lowest.name)+'</span>으로 추정 백분위 '+lowest.percentile+'입니다. 네 과목 단순 평균 기준으로는 이 과목이 종합 수준을 가장 많이 끌어내리고 있지만, 과목당 10문항 추정이라 단정할 수는 없습니다.</div>'
+      +'<table class="combo-table"><thead><tr><th>구분</th><th>추천 대학</th><th>학과</th><th>예시 커트라인</th><th>내 추정과의 차이</th></tr></thead><tbody>';
+    combo.forEach(function(c){
+      if(!c.row)return;
+      var d=r.percentile-c.row.cut;
+      html+='<tr><td class="tier-tag '+c.cls+'">'+c.tier+'</td><td><b>'+esc(c.row.name)+'</b></td>'
+        +'<td>'+esc(state.dept)+'</td><td>백분위 '+c.row.cut+'</td>'
+        +'<td>'+(d>=0?d+'점 높음':(-d)+'점 낮음')+'</td></tr>';
+    });
+    html+='</tbody></table></div>';
+  }else{
+    html+='<div class="locked"><b>프리미엄(9,900원) 추가 제공</b>'
+      +'<p>예시 커트라인 기준 안정·적정·상향 구간 상세, 가장 낮은 과목 분석, 대학 추천과 상향·적정·안정 지원 조합표를 추가로 제공합니다. 커트라인은 예시 데이터입니다.</p>'
+      +'<a class="btn btn-primary" href="https://www.payapp.kr/L/z4qeq7" target="_blank" rel="noopener noreferrer">페이앱으로 9,900원 결제하기</a></div>';
+  }
+  html+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">'
+    +'<button class="btn btn-primary" id="paidRetryBtn" type="button">4과목 세트 다시 풀기</button>'
+    +'<a class="btn btn-ghost" href="#pricing">요금제 확인</a></div>';
+  $("paidResult").innerHTML=html;
+  $("paidResult").style.display="block";
+  bindPlanButtons($("paidResult"));
+  $("paidRetryBtn").addEventListener("click",function(){
+    $("resultView").style.display="none";
+    $("diagnosis").scrollIntoView({behavior:"smooth"});
+  });
+}
+function finishExam(){
+  clearInterval(state.timer);
+  var answered=state.answers.filter(function(a){return a>=0}).length;
+  $("examView").style.display="none";
+  $("resultView").style.display="block";
+  if(state.plan==="free"){
+    $("resultTitle").textContent="샘플 풀이 완료";
+    $("resultSub").textContent=subjectLabel()+" 무료 샘플 "+state.qs.length+"문항 풀이를 마쳤습니다.";
+    $("paidResult").style.display="none";
+    $("freeHero").style.display="";$("freePanel").style.display="";
+    $("rHeadline").textContent="샘플 풀이가 끝났습니다. 답 확인은 유료 리포트에서 가능합니다.";
+    $("rSubject").textContent=subjectLabel();
+    $("rAnswered").textContent=answered+" / "+state.qs.length;
+    $("rTime").textContent=fmtTime(state.seconds);
+  }else{
+    $("resultTitle").textContent=PLAN_NAME[state.plan]+" 결과";
+    $("resultSub").textContent=state.name+"님 · 국어·수학·영어·탐구 4과목 세트 "+state.qs.length+"문항 · 풀이 시간 "+fmtTime(state.seconds)
+      +" · 희망 목표 "+state.school+" "+state.dept+" · 점수는 추정값, 커트라인은 예시 데이터";
+    $("freeHero").style.display="none";$("freePanel").style.display="none";
+    renderPaid();
+  }
+  $("resultView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("retryBtn").addEventListener("click",function(){
+  $("resultView").style.display="none";
+  $("diagnosis").scrollIntoView({behavior:"smooth"});
+});
+
+/* 요금제 버튼: 해당 요금제를 선택하고 시험 설정으로 이동 */
+function bindPlanButtons(root){
+  root.querySelectorAll(".plan-btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      setPlan(b.dataset.plan);
+      $("resultView").style.display="none";
+      $("diagnosis").scrollIntoView({behavior:"smooth"});
+      if(!$("nameInput").value.trim())$("nameInput").focus({preventScroll:true});
+    });
+  });
+}
+bindPlanButtons(document);
+$("modalClose").addEventListener("click",function(){$("modal").classList.remove("open")});
+$("modal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+</script>
+</body>
+</html>
