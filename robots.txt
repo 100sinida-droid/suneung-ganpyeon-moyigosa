@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://suneung-ganpyeon-moyigosa.pages.dev/sitemap.xml
+Sitemap: https://k-sat.pages.dev/sitemap.xml
